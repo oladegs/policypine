@@ -1,37 +1,18 @@
-from pathlib import Path
-
 from fastapi import Depends, FastAPI, Form, Request
 from fastapi.responses import RedirectResponse
-from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
+from app import documents
 from app.config import settings
-from app.database import SessionLocal
+from app.dependencies import get_db, templates
 from app.models import User
 from app.security import check_password
 
 app = FastAPI(title="PolicyPine")
 app.add_middleware(SessionMiddleware, secret_key=settings.secret_key, same_site="lax")
-templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
-
-
-def get_db():
-    with SessionLocal() as db:
-        yield db
-
-
-def get_current_user(request: Request, db: Session = Depends(get_db)) -> User | None:
-    user_id = request.session.get("user_id")
-    return db.get(User, user_id) if user_id else None
-
-
-@app.get("/")
-def home(request: Request, user: User | None = Depends(get_current_user)):
-    if user is None:
-        return RedirectResponse("/login", status_code=303)
-    return templates.TemplateResponse(request, "home.html", {"user": user})
+app.include_router(documents.router)
 
 
 @app.get("/login")

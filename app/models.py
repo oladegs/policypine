@@ -33,7 +33,7 @@ class Document(Base):
         DateTime(timezone=True), server_default=func.now()
     )
     pages: Mapped[list["Page"]] = relationship(
-        back_populates="document", cascade="all, delete-orphan"
+        back_populates="document", cascade="all, delete-orphan", order_by="Page.number"
     )
 
 

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ document.title }} | PolicyPine</title>
+</head>
+<body>
+    <p><a href="/">All documents</a></p>
+    <h1>{{ document.title }}</h1>
+    {% for page in document.pages %}
+    <h2>Page {{ page.number }}</h2>
+    <p style="white-space: pre-wrap">{{ page.text }}</p>
+    {% endfor %}
+</body>
+</html>

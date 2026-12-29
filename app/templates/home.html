@@ -2,11 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Home | PolicyPine</title>
+    <title>Documents | PolicyPine</title>
 </head>
 <body>
     <h1>PolicyPine</h1>
     <p>You are logged in as {{ user.email }} ({{ user.role.value }}).</p>
     <form method="post" action="/logout"><button>Log out</button></form>
+
+    <h2>Documents</h2>
+    <ul>
+        {% for document in documents %}
+        <li>
+            <a href="/documents/{{ document.id }}">{{ document.title }}</a>
+            ({{ document.minimum_role.value }} and up)
+        </li>
+        {% else %}
+        <li>No documents yet.</li>
+        {% endfor %}
+    </ul>
+
+    {% if user.role.value == "admin" %}
+    <h2>Upload a PDF</h2>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/documents" enctype="multipart/form-data">
+        <p><label>Title <input name="title" required></label></p>
+        <p><label>Lowest role that can see it
+            <select name="minimum_role">
+                {% for role in roles %}<option>{{ role.value }}</option>{% endfor %}
+            </select>
+        </label></p>
+        <p><label>PDF <input type="file" name="file" accept="application/pdf" required></label></p>
+        <button>Upload</button>
+    </form>
+    {% endif %}
 </body>
 </html>
