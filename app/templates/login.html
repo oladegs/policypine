@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Log in | PolicyPine</title>
+</head>
+<body>
+    <h1>PolicyPine</h1>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/login">
+        <p><label>Email <input type="email" name="email" required></label></p>
+        <p><label>Password <input type="password" name="password" required></label></p>
+        <button>Log in</button>
+    </form>
+</body>
+</html>

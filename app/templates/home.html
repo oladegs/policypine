@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Home | PolicyPine</title>
+</head>
+<body>
+    <h1>PolicyPine</h1>
+    <p>You are logged in as {{ user.email }} ({{ user.role.value }}).</p>
+    <form method="post" action="/logout"><button>Log out</button></form>
+</body>
+</html>
