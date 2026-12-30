@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Search | PolicyPine</title>
+</head>
+<body>
+    <p><a href="/">All documents</a></p>
+    <h1>Search policies</h1>
+    <form action="/search">
+        <label>Question <input name="q" value="{{ q }}" size="50" maxlength="300" required></label>
+        <button>Search</button>
+    </form>
+    {% for match in matches %}
+    <h2><a href="/documents/{{ match.document_id }}">{{ match.title }}</a>, page {{ match.page }}</h2>
+    <p>Distance: {{ "%.2f"|format(match.distance) }}</p>
+    <p style="white-space: pre-wrap">{{ match.text }}</p>
+    {% endfor %}
+</body>
+</html>

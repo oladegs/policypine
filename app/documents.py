@@ -8,6 +8,9 @@ from app.models import Document, Page, Role, User
 from app.pdf import read_pages
 from app.permissions import visible_levels
 
+from app.passages import add_passages
+from app.search import search
+
 MAX_BYTES = 10 * 1024 * 1024  # 10 MB
 
 router = APIRouter()
@@ -53,6 +56,7 @@ def upload(
     document.pages = [
         Page(number=number, text=text) for number, text in enumerate(texts, start=1)
     ]
+    add_passages(document)
     db.add(document)
     db.commit()
     return RedirectResponse(f"/documents/{document.id}", status_code=303)
@@ -75,3 +79,13 @@ def show_document(
         # The same answer for "doesn't exist" and "not allowed", so nothing leaks.
         raise HTTPException(404, "Document not found.")
     return templates.TemplateResponse(request, "document.html", {"document": document})
+
+@router.get("/search")
+def search_page(
+    request: Request,
+    q: str = "",
+    user: User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    matches = search(db, user.role, q) if q.strip() else []
+    return templates.TemplateResponse(request, "search.html", {"q": q, "matches": matches})

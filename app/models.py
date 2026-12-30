@@ -5,7 +5,8 @@ from sqlalchemy import DateTime, ForeignKey, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
-
+from pgvector.sqlalchemy import Vector
+from app.embeddings import DIMENSIONS
 
 class Role(Enum):
     employee = "employee"
@@ -46,3 +47,17 @@ class Page(Base):
     number: Mapped[int]
     text: Mapped[str] = mapped_column(Text)
     document: Mapped[Document] = relationship(back_populates="pages")
+
+    passages: Mapped[list["Passage"]] = relationship(
+        back_populates="page", cascade="all, delete-orphan"
+    )
+
+
+class Passage(Base):
+    __tablename__ = "passages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    page_id: Mapped[int] = mapped_column(ForeignKey("pages.id"))
+    text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list[float]] = mapped_column(Vector(DIMENSIONS))
+    page: Mapped[Page] = relationship(back_populates="passages")

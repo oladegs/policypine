@@ -25,7 +25,8 @@ def test_database():
         connection.execute(text("DROP DATABASE IF EXISTS policypine_test WITH (FORCE)"))
         connection.execute(text("CREATE DATABASE policypine_test"))
     server.dispose()
-
+    with engine.begin() as connection:
+        connection.execute(text("CREATE EXTENSION vector"))
 
 @pytest.fixture
 def document_id():
