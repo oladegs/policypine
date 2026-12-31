@@ -1,28 +1,7 @@
-import pytest
-
-from app import passages, search
+from app import search
 from app.database import SessionLocal
-from app.embeddings import DIMENSIONS
 from app.models import Document, Role
 from app.passages import MAX_CHARACTERS, add_passages, split_page
-
-TOPICS = ["salary", "vacation", "laptop"]
-
-
-def fake_embedding(text: str) -> list[float]:
-    """Stands in for the real model: one number per topic, so tests are fast and offline."""
-    vector = [0.01] * DIMENSIONS
-    for position, topic in enumerate(TOPICS):
-        vector[position] += text.lower().count(topic)
-    return vector
-
-
-@pytest.fixture(autouse=True)
-def fake_model(monkeypatch):
-    monkeypatch.setattr(
-        passages, "embed_passages", lambda texts: [fake_embedding(t) for t in texts]
-    )
-    monkeypatch.setattr(search, "embed_question", fake_embedding)
 
 
 def test_search_never_returns_restricted_passages(document_id):

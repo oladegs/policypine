@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import documents
+from app import chat, documents
 from app.config import settings
 from app.dependencies import get_db, templates
 from app.models import User
@@ -13,7 +13,7 @@ from app.security import check_password
 app = FastAPI(title="PolicyPine")
 app.add_middleware(SessionMiddleware, secret_key=settings.secret_key, same_site="lax")
 app.include_router(documents.router)
-
+app.include_router(chat.router)
 
 @app.get("/login")
 def login_page(request: Request):

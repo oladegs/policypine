@@ -9,7 +9,7 @@
     <p>You are logged in as {{ user.email }} ({{ user.role.value }}).</p>
     <form method="post" action="/logout"><button>Log out</button></form>
 
-    <p><a href="/search">Search policies</a></p>
+    <p><a href="/ask">Ask a question</a> or <a href="/search">search policies</a></p>
     <h2>Documents</h2>
     <ul>
         {% for document in documents %}

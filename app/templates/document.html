@@ -8,7 +8,7 @@
     <p><a href="/">All documents</a></p>
     <h1>{{ document.title }}</h1>
     {% for page in document.pages %}
-    <h2>Page {{ page.number }}</h2>
+    <h2 id="page-{{ page.number }}">Page {{ page.number }}</h2>
     <p style="white-space: pre-wrap">{{ page.text }}</p>
     {% endfor %}
 </body>

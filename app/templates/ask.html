@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Ask | PolicyPine</title>
+</head>
+<body>
+    <p><a href="/">All documents</a></p>
+    <h1>Ask PolicyPine</h1>
+    <form method="post" action="/ask">
+        <label>Question <input name="question" value="{{ question }}" size="50" maxlength="300" required></label>
+        <button>Ask</button>
+    </form>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% if answer %}
+    <h2>Answer</h2>
+    <p>{{ answer.text }}</p>
+    {% if answer.sources %}
+    <h3>Sources</h3>
+    <ul>
+        {% for source in answer.sources %}
+        <li>
+            <a href="/documents/{{ source.document_id }}#page-{{ source.page }}">{{ source.title }}, page {{ source.page }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endif %}
+</body>
+</html>

@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     postgres_host: str = "localhost"
     postgres_port: int = 5432
     secret_key: str
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
 
     @property
     def database_url(self) -> URL:

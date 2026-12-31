@@ -12,6 +12,8 @@ from app.database import Base, SessionLocal, engine
 from app.main import app
 from app.models import Document, Page, Role, User
 from app.security import hash_password
+from app import passages, search
+from app.embeddings import DIMENSIONS
 
 PASSWORD = "test-password"
 
@@ -66,3 +68,22 @@ def login_as():
         return client
 
     return login
+
+TOPICS = ["salary", "vacation", "laptop"]
+
+def fake_embedding(text: str) -> list[float]:
+    """Stands in for the real model: one number per topic, so tests are fast and offline."""
+    vector = [0.01] * DIMENSIONS
+    for position, topic in enumerate(TOPICS):
+        vector[position] += text.lower().count(topic)
+    return vector
+
+
+@pytest.fixture(autouse=True)
+def fake_model(monkeypatch):
+    monkeypatch.setattr(
+        passages, "embed_passages", lambda texts: [fake_embedding(t) for t in texts]
+    )
+    monkeypatch.setattr(search, "embed_question", fake_embedding)
+
+

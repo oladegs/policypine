@@ -12,3 +12,4 @@ pypdf==7.4.2
 
 fastembed==0.10.0
 pgvector==0.5.1
+groq==1.7.0
